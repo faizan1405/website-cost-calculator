@@ -13,6 +13,8 @@ import { StepPackagePage } from './components/steps/StepPackagePage';
 import { type AdminPanelId, type PackageId } from './data/pricingData';
 import { type CalculatorState, calculateQuote, formatINR } from './utils/calculator';
 
+const STORAGE_KEY = 'scaleflow_calculator_state_v1';
+
 const DEFAULT_STATE: CalculatorState = {
   packageId: 'medium',
   adminPanelId: 'none',
@@ -26,15 +28,34 @@ const DEFAULT_STATE: CalculatorState = {
   projectName: '',
 };
 
+function loadInitialState(): CalculatorState {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_STATE;
+    const parsed = JSON.parse(raw) as Partial<CalculatorState>;
+    return { ...DEFAULT_STATE, ...parsed };
+  } catch {
+    return DEFAULT_STATE;
+  }
+}
+
 function parseStepFromHash(): number {
   const match = window.location.hash.match(/^#\/step\/([1-5])$/);
   return match ? Number(match[1]) : 1;
 }
 
 export function App() {
-  const [state, setState] = useState<CalculatorState>(DEFAULT_STATE);
+  const [state, setState] = useState<CalculatorState>(() => loadInitialState());
   const [currentStep, setCurrentStep] = useState<number>(() => parseStepFromHash());
   const [direction, setDirection] = useState<number>(1);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+  }, [state]);
 
   const quote = useMemo(() => calculateQuote(state), [state]);
 
@@ -78,6 +99,11 @@ export function App() {
 
   const handleReset = () => {
     setState(DEFAULT_STATE);
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
     goToStep(1);
   };
 

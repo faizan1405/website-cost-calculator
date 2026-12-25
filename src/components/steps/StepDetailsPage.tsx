@@ -173,8 +173,8 @@ export function StepDetailsPage({
           <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#E5DFD3] bg-[#F5F2EB] p-3 text-xs text-[#5C4520]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#96773F]" />
             <span>
-              <strong>Draft Note:</strong> ₹1,500 is agreed for additional products; charging per
-              additional batch of up to 50 is proposed, not yet confirmed.
+              <strong>Product Listing Policy:</strong> 0–50 products are included in your package.
+              Additional products are billed at <strong>₹1,500 per extra batch of up to 50 products</strong>.
             </span>
           </div>
         </div>
