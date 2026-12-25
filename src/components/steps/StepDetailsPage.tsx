@@ -1,0 +1,282 @@
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  Minus,
+  PackagePlus,
+  Plus,
+  ShieldCheck,
+  SlidersHorizontal,
+} from 'lucide-react';
+import {
+  PRODUCT_BATCH_PRICE,
+  PRODUCT_TIERS,
+  type WebsitePackage,
+} from '../../data/pricingData';
+import { formatINR } from '../../utils/calculator';
+
+interface StepDetailsPageProps {
+  selectedPackage: WebsitePackage;
+  extraProductBatches: number;
+  onExtraProductBatchesChange: (batches: number) => void;
+  extraRevisionRounds: number;
+  onExtraRevisionRoundsChange: (rounds: number) => void;
+  includeGst: boolean;
+  onToggleGst: (val: boolean) => void;
+  clientName: string;
+  onClientNameChange: (val: string) => void;
+  projectName: string;
+  onProjectNameChange: (val: string) => void;
+  onBack: () => void;
+  onNext: () => void;
+}
+
+export function StepDetailsPage({
+  selectedPackage,
+  extraProductBatches,
+  onExtraProductBatchesChange,
+  extraRevisionRounds,
+  onExtraRevisionRoundsChange,
+  includeGst,
+  onToggleGst,
+  clientName,
+  onClientNameChange,
+  projectName,
+  onProjectNameChange,
+  onBack,
+  onNext,
+}: StepDetailsPageProps) {
+  const maxProducts = 50 + extraProductBatches * 50;
+
+  return (
+    <section aria-labelledby="step4-heading" className="space-y-6">
+      <div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold tracking-wider text-teal-800 uppercase">
+          Step 4 of 5
+        </span>
+        <h1 id="step4-heading" className="font-display mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          Products, Revisions &amp; Tax Details
+        </h1>
+        <p className="mt-1 text-sm text-slate-600">
+          Fine-tune your product catalogue size, extra design revision rounds, and GST option.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Product Listing */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="font-display text-lg font-bold text-slate-900">
+                Initial Product Listing
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                50 products are included. Extra batches of up to 50 products cost{' '}
+                <strong className="text-slate-800">{formatINR(PRODUCT_BATCH_PRICE)}</strong> each.
+              </p>
+            </div>
+            <PackagePlus className="h-5 w-5 shrink-0 text-teal-600" />
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-2.5">
+            {PRODUCT_TIERS.map((tier) => {
+              const active = extraProductBatches === tier.extraBatches;
+              return (
+                <button
+                  key={tier.id}
+                  type="button"
+                  onClick={() => onExtraProductBatchesChange(tier.extraBatches)}
+                  className={`rounded-xl border px-3.5 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                    active
+                      ? 'border-teal-600 bg-teal-50/80 ring-1 ring-teal-600'
+                      : 'border-slate-200 hover:border-teal-300 hover:bg-slate-50'
+                  }`}
+                >
+                  <div className="text-xs font-semibold text-slate-900">{tier.label}</div>
+                  <div className="mt-0.5 text-xs font-bold text-teal-700 tabular-nums">
+                    {tier.charge === 0 ? 'Included' : `+${formatINR(tier.charge)}`}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+            <div>
+              <div className="text-xs font-semibold text-slate-800">
+                Limit: Up to {maxProducts} products
+              </div>
+              <div className="text-[11px] text-slate-500">
+                {extraProductBatches} extra {extraProductBatches === 1 ? 'batch' : 'batches'} (50/batch)
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onExtraProductBatchesChange(Math.max(0, extraProductBatches - 1))}
+                disabled={extraProductBatches === 0}
+                aria-label="Decrease product batches"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <span className="w-6 text-center font-mono text-sm font-bold tabular-nums">
+                {extraProductBatches}
+              </span>
+              <button
+                type="button"
+                onClick={() => onExtraProductBatchesChange(extraProductBatches + 1)}
+                aria-label="Increase product batches"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <span>
+              <strong>Draft Note:</strong> ₹1,500 is agreed for additional products; charging per
+              additional batch of up to 50 is proposed, not yet confirmed.
+            </span>
+          </div>
+        </div>
+
+        {/* Extra Revisions + GST + Client Details */}
+        <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+          <div>
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h2 className="font-display text-lg font-bold text-slate-900">
+                  Design Revisions &amp; Tax
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  {selectedPackage.name} includes{' '}
+                  <strong className="text-slate-800">{selectedPackage.revisionsIncluded}</strong>{' '}
+                  {selectedPackage.revisionsIncluded === 1 ? 'round' : 'rounds'}. Each extra round costs{' '}
+                  <strong className="text-slate-800">
+                    20% ({formatINR(selectedPackage.extraRevisionCost)})
+                  </strong>.
+                </p>
+              </div>
+              <SlidersHorizontal className="h-5 w-5 shrink-0 text-teal-600" />
+            </div>
+
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+              <div>
+                <div className="text-xs font-semibold text-slate-800">
+                  Extra revision rounds: {extraRevisionRounds}
+                </div>
+                <div className="text-[11px] text-slate-500">
+                  Total: {selectedPackage.revisionsIncluded + extraRevisionRounds} rounds •{' '}
+                  {formatINR(extraRevisionRounds * selectedPackage.extraRevisionCost)}
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onExtraRevisionRoundsChange(Math.max(0, extraRevisionRounds - 1))}
+                  disabled={extraRevisionRounds === 0}
+                  aria-label="Decrease extra revision rounds"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <span className="w-6 text-center font-mono text-sm font-bold tabular-nums">
+                  {extraRevisionRounds}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onExtraRevisionRoundsChange(extraRevisionRounds + 1)}
+                  aria-label="Increase extra revision rounds"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* GST Toggle */}
+            <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
+              <div className="flex items-center gap-2.5">
+                <ShieldCheck className="h-4 w-4 text-teal-600" />
+                <div>
+                  <div className="text-xs font-semibold text-slate-800">Include 18% GST</div>
+                  <div className="text-[11px] text-slate-500">
+                    Applicable GST, if any, is additional
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={includeGst}
+                onClick={() => onToggleGst(!includeGst)}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                  includeGst ? 'bg-teal-600' : 'bg-slate-300'
+                }`}
+              >
+                <span
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 ${
+                    includeGst ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* Client & Project Info */}
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="client-name" className="block text-xs font-medium text-slate-700">
+                Client / Company Name (Optional)
+              </label>
+              <input
+                id="client-name"
+                type="text"
+                value={clientName}
+                onChange={(e) => onClientNameChange(e.target.value)}
+                placeholder="e.g. Acme Industrial Ltd."
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+            <div>
+              <label htmlFor="project-name" className="block text-xs font-medium text-slate-700">
+                Project Title (Optional)
+              </label>
+              <input
+                id="project-name"
+                type="text"
+                value={projectName}
+                onChange={(e) => onProjectNameChange(e.target.value)}
+                placeholder="e.g. B2B Product Catalogue"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Navigation Footer */}
+      <div className="flex items-center justify-between border-t border-slate-200 pt-4">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Integrations
+        </button>
+        <button
+          type="button"
+          onClick={onNext}
+          className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-teal-600/20 hover:from-teal-700 hover:to-cyan-700"
+        >
+          View Final Quotation
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+    </section>
+  );
+}

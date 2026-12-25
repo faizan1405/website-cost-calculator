@@ -1,0 +1,79 @@
+import { Check } from 'lucide-react';
+import { motion } from 'motion/react';
+
+export interface WizardStep {
+  number: number;
+  title: string;
+  shortTitle: string;
+}
+
+export const WIZARD_STEPS: WizardStep[] = [
+  { number: 1, title: 'Website Package', shortTitle: 'Package' },
+  { number: 2, title: 'Admin Panel', shortTitle: 'Admin' },
+  { number: 3, title: 'Integrations', shortTitle: 'Integrations' },
+  { number: 4, title: 'Products & Revisions', shortTitle: 'Details' },
+  { number: 5, title: 'Final Quotation', shortTitle: 'Quote' },
+];
+
+interface WizardStepperProps {
+  currentStep: number;
+  onStepClick: (step: number) => void;
+}
+
+export function WizardStepper({ currentStep, onStepClick }: WizardStepperProps) {
+  const progressPct = ((currentStep - 1) / (WIZARD_STEPS.length - 1)) * 100;
+
+  return (
+    <nav aria-label="Calculator Steps" className="w-full">
+      <div className="relative rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-xs backdrop-blur-sm sm:px-5 sm:py-3.5">
+        {/* Progress Track (desktop) */}
+        <div className="mb-2 hidden h-1.5 w-full overflow-hidden rounded-full bg-slate-100 sm:block">
+          <motion.div
+            className="h-full rounded-full bg-gradient-to-r from-teal-500 via-cyan-500 to-indigo-600"
+            initial={false}
+            animate={{ width: `${progressPct}%` }}
+            transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+          />
+        </div>
+
+        <ol className="grid grid-cols-5 gap-1.5 sm:gap-3">
+          {WIZARD_STEPS.map((step) => {
+            const isCompleted = step.number < currentStep;
+            const isCurrent = step.number === currentStep;
+
+            return (
+              <li key={step.number}>
+                <button
+                  type="button"
+                  onClick={() => onStepClick(step.number)}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  className={`flex w-full items-center justify-center gap-2 rounded-xl px-2 py-2 text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 sm:justify-start sm:px-3 ${
+                    isCurrent
+                      ? 'bg-slate-900 text-white shadow-sm'
+                      : isCompleted
+                        ? 'bg-teal-50 text-teal-800 hover:bg-teal-100'
+                        : 'bg-slate-50 text-slate-500 hover:bg-slate-100 hover:text-slate-800'
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold ${
+                      isCurrent
+                        ? 'bg-teal-500 text-white'
+                        : isCompleted
+                          ? 'bg-teal-600 text-white'
+                          : 'bg-slate-200 text-slate-600'
+                    }`}
+                  >
+                    {isCompleted ? <Check className="h-3 w-3" /> : step.number}
+                  </span>
+                  <span className="hidden truncate md:inline">{step.title}</span>
+                  <span className="hidden truncate sm:inline md:hidden">{step.shortTitle}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </nav>
+  );
+}
