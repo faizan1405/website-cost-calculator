@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Clock, Layers, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, Clock, Layers, Sparkles, TableProperties } from 'lucide-react';
 import { motion } from 'motion/react';
 import { type PackageId, WEBSITE_PACKAGES } from '../../data/pricingData';
 import { formatINR } from '../../utils/calculator';
@@ -32,9 +32,11 @@ export function StepPackagePage({
         <button
           type="button"
           onClick={onOpenReference}
-          className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-teal-400 hover:text-teal-700"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-teal-600/20 ring-2 ring-teal-500/20 transition hover:from-teal-700 hover:to-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
         >
-          Compare All 22 Features
+          <TableProperties className="h-4 w-4 text-teal-200" />
+          <span>Compare All 22 Features</span>
+          <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
         </button>
       </div>
 

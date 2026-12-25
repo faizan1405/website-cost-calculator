@@ -13,6 +13,7 @@ export interface CalculatorState {
   packageId: PackageId;
   adminPanelId: AdminPanelId;
   selectedIntegrations: string[];
+  zeroProducts: boolean;
   extraProductBatches: number; // 0 = 1-50 products, 1 = 51-100, 2 = 101-150, etc.
   extraRevisionRounds: number;
   includeGst: boolean;
@@ -65,7 +66,8 @@ export function calculateQuote(state: CalculatorState): QuoteBreakdown {
   const basePackageCost = selectedPackage.price;
   const adminPanelCost = selectedAdminPanel.price;
   const integrationsCost = selectedIntegrationItems.reduce((sum, item) => sum + item.price, 0);
-  const productListingCost = Math.max(0, state.extraProductBatches) * PRODUCT_BATCH_PRICE;
+  const effectiveBatches = state.zeroProducts ? 0 : Math.max(0, state.extraProductBatches);
+  const productListingCost = effectiveBatches * PRODUCT_BATCH_PRICE;
   const extraRevisionsCost =
     Math.max(0, state.extraRevisionRounds) * selectedPackage.extraRevisionCost;
 
@@ -91,9 +93,13 @@ export function calculateQuote(state: CalculatorState): QuoteBreakdown {
     amount: milestoneAmounts[idx] ?? 0,
   }));
 
-  const maxProducts = 50 + Math.max(0, state.extraProductBatches) * 50;
-  const minProducts = state.extraProductBatches === 0 ? 1 : maxProducts - 49;
-  const productRangeLabel = `${minProducts}–${maxProducts} products`;
+  const maxProducts = 50 + effectiveBatches * 50;
+  const minProducts = effectiveBatches === 0 ? 1 : maxProducts - 49;
+  const productRangeLabel = state.zeroProducts
+    ? '0 products (Service / Informational website)'
+    : effectiveBatches === 0
+      ? '1–50 products (Included FREE)'
+      : `${minProducts}–${maxProducts} products`;
 
   const totalRevisions = selectedPackage.revisionsIncluded + Math.max(0, state.extraRevisionRounds);
 

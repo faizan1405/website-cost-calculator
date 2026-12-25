@@ -244,6 +244,36 @@ export function StepFinalQuotePage({
                 </span>
               </div>
             </div>
+
+            {/* Hostinger-style Included FREE Perks */}
+            <div className="pt-4">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+                <div className="text-[11px] font-bold tracking-wider text-emerald-900 uppercase">
+                  Included FREE With Your Package
+                </div>
+                <div className="mt-2.5 space-y-2 text-xs">
+                  {[
+                    '6 Months Post-Launch Technical Support',
+                    'PageSpeed Optimization (90+ Desktop / 80+ Mobile)',
+                    `${quote.selectedPackage.seoLevel} Setup`,
+                    `${quote.selectedPackage.revisionsIncluded} Design Revision Round(s)`,
+                    state.zeroProducts
+                      ? 'Service / Informational Showcase Layout (0 Products)'
+                      : 'Up to 50 Initial Product Listings',
+                  ].map((perk) => (
+                    <div key={perk} className="flex items-center justify-between gap-2">
+                      <span className="flex items-center gap-1.5 text-slate-700">
+                        <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        <span>{perk}</span>
+                      </span>
+                      <span className="shrink-0 rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-white uppercase">
+                        FREE
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 

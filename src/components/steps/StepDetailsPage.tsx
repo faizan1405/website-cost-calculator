@@ -17,6 +17,8 @@ import { formatINR } from '../../utils/calculator';
 
 interface StepDetailsPageProps {
   selectedPackage: WebsitePackage;
+  zeroProducts: boolean;
+  onZeroProductsChange: (val: boolean) => void;
   extraProductBatches: number;
   onExtraProductBatchesChange: (batches: number) => void;
   extraRevisionRounds: number;
@@ -33,6 +35,8 @@ interface StepDetailsPageProps {
 
 export function StepDetailsPage({
   selectedPackage,
+  zeroProducts,
+  onZeroProductsChange,
   extraProductBatches,
   onExtraProductBatchesChange,
   extraRevisionRounds,
@@ -71,16 +75,40 @@ export function StepDetailsPage({
                 Initial Product Listing
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                50 products are included. Extra batches of up to 50 products cost{' '}
+                0–50 products are <strong className="text-emerald-700">FREE (Included)</strong> in all packages. Extra batches of 50 above 50 products cost{' '}
                 <strong className="text-slate-800">{formatINR(PRODUCT_BATCH_PRICE)}</strong> each.
               </p>
             </div>
             <PackagePlus className="h-5 w-5 shrink-0 text-teal-600" />
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5">
+          {/* Zero Products Option */}
+          <button
+            type="button"
+            onClick={() => onZeroProductsChange(true)}
+            aria-pressed={zeroProducts}
+            className={`mt-4 flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+              zeroProducts
+                ? 'border-teal-600 bg-teal-50/80 ring-1 ring-teal-600'
+                : 'border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50'
+            }`}
+          >
+            <div>
+              <div className="text-xs font-bold text-slate-900">
+                0 Products (Service / Informational Website)
+              </div>
+              <div className="text-[11px] text-slate-500">
+                No product catalogue needed — standard business/agency pages only
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
+              ₹0 • FREE
+            </span>
+          </button>
+
+          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
             {PRODUCT_TIERS.map((tier) => {
-              const active = extraProductBatches === tier.extraBatches;
+              const active = !zeroProducts && extraProductBatches === tier.extraBatches;
               return (
                 <button
                   key={tier.id}
@@ -93,35 +121,43 @@ export function StepDetailsPage({
                   }`}
                 >
                   <div className="text-xs font-semibold text-slate-900">{tier.label}</div>
-                  <div className="mt-0.5 text-xs font-bold text-teal-700 tabular-nums">
-                    {tier.charge === 0 ? 'Included' : `+${formatINR(tier.charge)}`}
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-teal-700 tabular-nums">
+                    {tier.charge === 0 ? (
+                      <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800 uppercase">
+                        FREE (Included)
+                      </span>
+                    ) : (
+                      `+${formatINR(tier.charge)}`
+                    )}
                   </div>
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+          <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
             <div>
               <div className="text-xs font-semibold text-slate-800">
-                Limit: Up to {maxProducts} products
+                {zeroProducts ? '0 products selected' : `Limit: Up to ${maxProducts} products`}
               </div>
               <div className="text-[11px] text-slate-500">
-                {extraProductBatches} extra {extraProductBatches === 1 ? 'batch' : 'batches'} (50/batch)
+                {zeroProducts
+                  ? 'No extra product listing charges'
+                  : `${extraProductBatches} extra ${extraProductBatches === 1 ? 'batch' : 'batches'} (50/batch)`}
               </div>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => onExtraProductBatchesChange(Math.max(0, extraProductBatches - 1))}
-                disabled={extraProductBatches === 0}
+                disabled={zeroProducts || extraProductBatches === 0}
                 aria-label="Decrease product batches"
                 className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
               <span className="w-6 text-center font-mono text-sm font-bold tabular-nums">
-                {extraProductBatches}
+                {zeroProducts ? 0 : extraProductBatches}
               </span>
               <button
                 type="button"

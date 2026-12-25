@@ -17,6 +17,7 @@ const DEFAULT_STATE: CalculatorState = {
   packageId: 'medium',
   adminPanelId: 'none',
   selectedIntegrations: [],
+  zeroProducts: false,
   extraProductBatches: 0,
   extraRevisionRounds: 0,
   includeGst: false,
@@ -174,9 +175,21 @@ export function App() {
                 {currentStep === 4 && (
                   <StepDetailsPage
                     selectedPackage={quote.selectedPackage}
+                    zeroProducts={state.zeroProducts}
+                    onZeroProductsChange={(zeroProducts) =>
+                      setState((prev) => ({
+                        ...prev,
+                        zeroProducts,
+                        extraProductBatches: zeroProducts ? 0 : prev.extraProductBatches,
+                      }))
+                    }
                     extraProductBatches={state.extraProductBatches}
                     onExtraProductBatchesChange={(extraProductBatches) =>
-                      setState((prev) => ({ ...prev, extraProductBatches }))
+                      setState((prev) => ({
+                        ...prev,
+                        zeroProducts: false,
+                        extraProductBatches,
+                      }))
                     }
                     extraRevisionRounds={state.extraRevisionRounds}
                     onExtraRevisionRoundsChange={(extraRevisionRounds) =>
