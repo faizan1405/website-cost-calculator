@@ -38,7 +38,14 @@ export interface IntegrationOption {
   id: string;
   name: string;
   price: number;
-  category: 'Payments & Commerce' | 'Analytics & Tracking' | 'Marketing & CRM' | 'Communication & Booking';
+  category:
+    | 'Payments & Commerce'
+    | 'Analytics & Tracking'
+    | 'Marketing & CRM'
+    | 'Communication & Booking'
+    | 'Automation & Trust';
+  does: string[];
+  doesNot: string[];
 }
 
 export interface ComparisonRow {
@@ -251,20 +258,166 @@ export const ADMIN_PANELS: AdminPanelOption[] = [
 export const INTEGRATION_PRICE = 2500;
 
 export const INTEGRATIONS: IntegrationOption[] = [
-  { id: 'payment-gateway', name: 'Payment gateway', price: 2500, category: 'Payments & Commerce' },
-  { id: 'donation-gateway', name: 'Donation gateway', price: 2500, category: 'Payments & Commerce' },
-  { id: 'shipping-api', name: 'Shipping API', price: 2500, category: 'Payments & Commerce' },
-  { id: 'crm', name: 'CRM', price: 2500, category: 'Marketing & CRM' },
-  { id: 'google-sheets', name: 'Google Sheets', price: 2500, category: 'Marketing & CRM' },
-  { id: 'email-marketing', name: 'Email marketing', price: 2500, category: 'Marketing & CRM' },
-  { id: 'whatsapp-api', name: 'WhatsApp API', price: 2500, category: 'Communication & Booking' },
-  { id: 'live-chat', name: 'Live chat', price: 2500, category: 'Communication & Booking' },
-  { id: 'sms-service', name: 'SMS service', price: 2500, category: 'Communication & Booking' },
-  { id: 'appointment-booking', name: 'Appointment booking', price: 2500, category: 'Communication & Booking' },
-  { id: 'google-search-console', name: 'Google Search Console', price: 2500, category: 'Analytics & Tracking' },
-  { id: 'google-analytics', name: 'Google Analytics', price: 2500, category: 'Analytics & Tracking' },
-  { id: 'google-tag-manager', name: 'Google Tag Manager', price: 2500, category: 'Analytics & Tracking' },
-  { id: 'meta-pixel', name: 'Meta Pixel', price: 2500, category: 'Analytics & Tracking' },
+  {
+    id: 'payment-gateway',
+    name: 'Payment gateway',
+    price: 2500,
+    category: 'Payments & Commerce',
+    does: ['Accepts UPI, cards & netbanking via Razorpay/Stripe', 'Sends instant payment confirmation'],
+    doesNot: ['Gateway transaction fees or merchant KYC approval'],
+  },
+  {
+    id: 'donation-gateway',
+    name: 'Donation gateway',
+    price: 2500,
+    category: 'Payments & Commerce',
+    does: ['Collects one-time or recurring donations online', 'Generates automated donor receipts'],
+    doesNot: ['NGO compliance/80G certificates or gateway fees'],
+  },
+  {
+    id: 'shipping-api',
+    name: 'Shipping API',
+    price: 2500,
+    category: 'Payments & Commerce',
+    does: ['Connects Shiprocket/Delhivery for shipping rates', 'Syncs order tracking status'],
+    doesNot: ['Courier wallet recharge or custom warehouse ERP'],
+  },
+  {
+    id: 'invoice-pdf',
+    name: 'Auto Invoice / Quote PDF',
+    price: 2500,
+    category: 'Payments & Commerce',
+    does: ['Generates branded PDF summary on order/enquiry', 'Includes GST & client details'],
+    doesNot: ['Full accounting software (Tally/Zoho Books) sync'],
+  },
+  {
+    id: 'crm',
+    name: 'CRM Lead Sync',
+    price: 2500,
+    category: 'Marketing & CRM',
+    does: ['Pushes website enquiries straight to Zoho/HubSpot/LeadSquared', 'Tags lead source automatically'],
+    doesNot: ['CRM monthly subscription or custom sales workflows'],
+  },
+  {
+    id: 'google-sheets',
+    name: 'Google Sheets Sync',
+    price: 2500,
+    category: 'Marketing & CRM',
+    does: ['Saves every form/RFQ lead into a live Google Sheet', 'Instant team access with zero extra cost'],
+    doesNot: ['Complex multi-sheet formulas or two-way ERP sync'],
+  },
+  {
+    id: 'email-marketing',
+    name: 'Email marketing',
+    price: 2500,
+    category: 'Marketing & CRM',
+    does: ['Connects Mailchimp/Brevo newsletter & lead capture', 'Auto-adds subscribers to your list'],
+    doesNot: ['Writing email campaigns or monthly tool plan'],
+  },
+  {
+    id: 'whatsapp-api',
+    name: 'WhatsApp API',
+    price: 2500,
+    category: 'Communication & Booking',
+    does: ['Sends automated WhatsApp alerts on new leads/orders', 'Connects official WhatsApp Business API'],
+    doesNot: ['Meta per-message charges or WhatsApp API provider fee'],
+  },
+  {
+    id: 'live-chat',
+    name: 'Live chat widget',
+    price: 2500,
+    category: 'Communication & Booking',
+    does: ['Adds real-time visitor chat (Tawk.to/Crisp/Intercom)', 'Lets your team reply from phone/PC'],
+    doesNot: ['24/7 human chat agents or paid chat plan'],
+  },
+  {
+    id: 'ai-chatbot',
+    name: 'AI FAQ Chatbot',
+    price: 2500,
+    category: 'Communication & Booking',
+    does: ['Answers common visitor questions automatically 24/7', 'Captures lead name & phone'],
+    doesNot: ['OpenAI/LLM API token costs or deep database training'],
+  },
+  {
+    id: 'sms-service',
+    name: 'SMS service',
+    price: 2500,
+    category: 'Communication & Booking',
+    does: ['Sends OTP or enquiry/order SMS alerts via MSG91/Twilio', 'Confirms form submissions instantly'],
+    doesNot: ['DLT registration fees or SMS credit packs'],
+  },
+  {
+    id: 'appointment-booking',
+    name: 'Appointment booking',
+    price: 2500,
+    category: 'Communication & Booking',
+    does: ['Lets clients pick date & time slots (Calendly/Cal.com)', 'Syncs with your Google Calendar'],
+    doesNot: ['Paid Calendly Pro plan or multi-branch staff rostering'],
+  },
+  {
+    id: 'google-search-console',
+    name: 'Google Search Console',
+    price: 2500,
+    category: 'Analytics & Tracking',
+    does: ['Verifies domain ownership & submits XML sitemap', 'Enables search indexing & crawl monitoring'],
+    doesNot: ['Guaranteed #1 ranking or ongoing monthly SEO'],
+  },
+  {
+    id: 'google-analytics',
+    name: 'Google Analytics (GA4)',
+    price: 2500,
+    category: 'Analytics & Tracking',
+    does: ['Tracks visitors, traffic sources & top pages', 'Measures button & form conversions'],
+    doesNot: ['Monthly custom BI dashboards or paid ad management'],
+  },
+  {
+    id: 'google-tag-manager',
+    name: 'Google Tag Manager',
+    price: 2500,
+    category: 'Analytics & Tracking',
+    does: ['Sets up GTM container for clean tracking scripts', 'Manages conversion tags without code edits'],
+    doesNot: ['Custom server-side GTM cloud hosting'],
+  },
+  {
+    id: 'meta-pixel',
+    name: 'Meta Pixel',
+    price: 2500,
+    category: 'Analytics & Tracking',
+    does: ['Installs Facebook/Instagram Pixel for retargeting', 'Tracks ViewContent & Lead events'],
+    doesNot: ['Running Meta ad campaigns or ad spend'],
+  },
+  {
+    id: 'google-reviews',
+    name: 'Google Reviews Widget',
+    price: 2500,
+    category: 'Automation & Trust',
+    does: ['Displays live verified Google Business reviews', 'Boosts instant visitor trust & conversions'],
+    doesNot: ['Third-party widget subscription (if paid tier used)'],
+  },
+  {
+    id: 'social-feed',
+    name: 'Instagram / LinkedIn Feed',
+    price: 2500,
+    category: 'Automation & Trust',
+    does: ['Auto-displays your latest social posts on site', 'Keeps website content looking fresh'],
+    doesNot: ['Social media content creation or posting'],
+  },
+  {
+    id: 'multi-language',
+    name: 'Multi-Language Switcher',
+    price: 2500,
+    category: 'Automation & Trust',
+    does: ['Adds language toggle (e.g. English / Hindi / Arabic)', 'Translates UI & navigation smoothly'],
+    doesNot: ['Manual human copywriting for every language'],
+  },
+  {
+    id: 'webhooks-zapier',
+    name: 'Zapier / Make Webhooks',
+    price: 2500,
+    category: 'Automation & Trust',
+    does: ['Sends structured form/order data to 5,000+ apps', 'Automates internal team notifications'],
+    doesNot: ['Zapier/Make monthly subscription or complex multi-step ops'],
+  },
 ];
 
 export const PRODUCT_BATCH_SIZE = 50;
