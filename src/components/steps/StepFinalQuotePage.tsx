@@ -56,7 +56,7 @@ export function StepFinalQuotePage({
     <section aria-labelledby="step5-heading" className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold tracking-wider text-teal-800 uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold tracking-wider text-amber-900 uppercase">
             Step 5 of 5 — Ready to Share
           </span>
           <h1 id="step5-heading" className="font-display mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
@@ -75,7 +75,7 @@ export function StepFinalQuotePage({
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-teal-600" />
+                <Check className="h-4 w-4 text-amber-600" />
                 Copied Quote!
               </>
             ) : (
@@ -99,7 +99,7 @@ export function StepFinalQuotePage({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-teal-600/20 hover:from-teal-700 hover:to-cyan-700"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-neutral-950 via-neutral-900 to-amber-700 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-amber-900/15 hover:from-neutral-900 hover:to-amber-600"
           >
             <Printer className="h-4 w-4" />
             Print / Save PDF
@@ -111,9 +111,9 @@ export function StepFinalQuotePage({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Itemized Breakdown */}
         <div className="rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-indigo-950 px-6 py-5 text-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-gradient-to-r from-neutral-950 via-neutral-900 to-stone-900 px-6 py-5 text-white">
             <div>
-              <div className="text-[11px] font-bold tracking-wider text-teal-400 uppercase">
+              <div className="text-[11px] font-bold tracking-wider text-amber-400 uppercase">
                 {state.includeGst ? 'Grand Total (incl. 18% GST)' : 'Estimated Total (excl. GST)'}
               </div>
               <div className="font-display mt-1 text-4xl font-extrabold text-white tabular-nums">
@@ -121,8 +121,8 @@ export function StepFinalQuotePage({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 rounded-xl border border-teal-400/30 bg-teal-500/15 px-4 py-2.5 text-xs font-bold text-teal-200">
-              <CalendarClock className="h-4 w-4 text-teal-400" />
+            <div className="flex items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-500/15 px-4 py-2.5 text-xs font-bold text-amber-300">
+              <CalendarClock className="h-4 w-4 text-amber-400" />
               <span>Estimated Timeline: {quote.selectedPackage.deliveryDays}</span>
             </div>
           </div>
@@ -142,7 +142,7 @@ export function StepFinalQuotePage({
                   type="button"
                   onClick={() => onJumpToStep(1)}
                   title="Change package"
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-teal-700"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-amber-700"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                 </button>
@@ -162,7 +162,7 @@ export function StepFinalQuotePage({
                   type="button"
                   onClick={() => onJumpToStep(2)}
                   title="Change admin panel"
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-teal-700"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-amber-700"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                 </button>
@@ -188,7 +188,7 @@ export function StepFinalQuotePage({
                   type="button"
                   onClick={() => onJumpToStep(3)}
                   title="Change integrations"
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-teal-700"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-amber-700"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                 </button>
@@ -208,7 +208,7 @@ export function StepFinalQuotePage({
                   type="button"
                   onClick={() => onJumpToStep(4)}
                   title="Change product limit"
-                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-teal-700"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-amber-700"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                 </button>
@@ -278,7 +278,7 @@ export function StepFinalQuotePage({
                   ].map((perk) => (
                     <div key={perk.label} className="flex items-center justify-between gap-2">
                       <span className="flex items-center gap-1.5 text-slate-700">
-                        <Check className="h-3.5 w-3.5 shrink-0 text-teal-600" />
+                        <Check className="h-3.5 w-3.5 shrink-0 text-amber-600" />
                         <span>{perk.label}</span>
                       </span>
                       <span
@@ -334,23 +334,50 @@ export function StepFinalQuotePage({
               ))}
             </div>
 
-            <div className="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 text-xs text-indigo-950">
-              <div className="flex items-center justify-between gap-2 font-bold">
-                <span className="inline-flex items-center gap-1.5">
-                  <CalendarClock className="h-4 w-4 text-indigo-600" />
-                  Project Delivery Timeline
-                </span>
-                <span className="rounded-lg bg-indigo-600 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+            {/* Project Delivery Timeline Breakdown */}
+            <div className="mt-5 border-t border-slate-100 pt-5">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-base font-bold text-slate-900">
+                  Delivery Timeline ({quote.selectedPackage.deliveryDays})
+                </h3>
+                <span className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                  <CalendarClock className="h-3.5 w-3.5" />
                   {quote.selectedPackage.deliveryDays}
                 </span>
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-indigo-900/80">
-                Timeline starts after advance payment and receipt of complete requirements,
-                content, and assets.
+              <p className="mt-1 text-xs text-slate-500">
+                Starts after advance payment and receipt of complete requirements, content, and
+                assets.
               </p>
+
+              <div className="mt-3 space-y-2.5">
+                {quote.selectedPackage.timelineBreakdown.map((stage) => (
+                  <div
+                    key={stage.id}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/80 px-3.5 py-2.5"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className={`inline-flex w-16 shrink-0 justify-center rounded-lg px-2 py-1 font-mono text-[11px] font-bold text-white ${stage.colorClass}`}
+                      >
+                        {stage.phase}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-slate-900">{stage.title}</div>
+                        <div className="text-[11px] leading-snug text-slate-500">
+                          {stage.description}
+                        </div>
+                      </div>
+                    </div>
+                    <span className="shrink-0 font-mono text-xs font-bold text-slate-700">
+                      {stage.daysLabel}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="mt-3 rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 text-xs leading-relaxed text-teal-900">
+            <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-amber-950">
               <strong>90%</strong> of the total agreed quotation must be paid before the website goes
               live. The remaining <strong>10%</strong> is due within 3 working days after launch.
             </div>

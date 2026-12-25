@@ -16,14 +16,21 @@ export function PrintableQuote({ state, quote }: PrintableQuoteProps) {
   return (
     <div className="hidden print-only p-6 text-slate-900">
       <div className="flex items-start justify-between border-b-2 border-slate-900 pb-4">
-        <div>
-          <div className="text-xs font-bold tracking-widest text-teal-700 uppercase">
-            B2B Website Services
+        <div className="flex items-center gap-3">
+          <img
+            src="/scaleflow-logo.jpg"
+            alt="ScaleFlow"
+            className="h-14 w-14 rounded-lg border border-slate-200 object-contain"
+          />
+          <div>
+            <div className="text-xs font-bold tracking-widest text-teal-700 uppercase">
+              ScaleFlow — B2B Website Services
+            </div>
+            <h1 className="font-display mt-0.5 text-2xl font-extrabold">Project Cost Quotation</h1>
+            <p className="mt-0.5 text-xs text-slate-600">
+              Valid for 3 months from date of issue ({issueDate})
+            </p>
           </div>
-          <h1 className="font-display mt-1 text-2xl font-extrabold">Project Cost Quotation</h1>
-          <p className="mt-1 text-xs text-slate-600">
-            Valid for 3 months from date of issue ({issueDate})
-          </p>
         </div>
         <div className="text-right text-xs">
           {state.clientName.trim() && (
@@ -148,6 +155,24 @@ export function PrintableQuote({ state, quote }: PrintableQuoteProps) {
               </div>
               <div className="mt-0.5 text-[11px] text-slate-600">{m.timing}</div>
               <div className="mt-1 font-mono font-bold tabular-nums">{formatINR(m.amount)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Delivery Timeline Breakdown */}
+      <div className="mt-5 print-break-inside-avoid">
+        <h2 className="text-xs font-bold tracking-wider uppercase">
+          Delivery Timeline ({quote.selectedPackage.deliveryDays})
+        </h2>
+        <div className="mt-2 grid grid-cols-4 gap-2">
+          {quote.selectedPackage.timelineBreakdown.map((stage) => (
+            <div key={stage.id} className="rounded border border-slate-300 p-2.5 text-xs">
+              <div className="font-bold">
+                {stage.phase} — {stage.title}
+              </div>
+              <div className="mt-0.5 text-[11px] text-slate-600">{stage.description}</div>
+              <div className="mt-1 font-mono font-bold">{stage.daysLabel}</div>
             </div>
           ))}
         </div>

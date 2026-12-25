@@ -33,7 +33,7 @@ export function StepIntegrationsPage({
     <section aria-labelledby="step3-heading" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold tracking-wider text-teal-800 uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold tracking-wider text-amber-900 uppercase">
             Step 3 of 5
           </span>
           <h1 id="step3-heading" className="font-display mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
@@ -54,7 +54,7 @@ export function StepIntegrationsPage({
               Clear ({selectedIntegrations.length})
             </button>
           )}
-          <span className="rounded-full bg-teal-600 px-3.5 py-1.5 text-xs font-bold text-white tabular-nums shadow-xs">
+          <span className="rounded-full bg-amber-600 px-3.5 py-1.5 text-xs font-bold text-white tabular-nums shadow-xs">
             {selectedIntegrations.length} selected •{' '}
             {formatINR(selectedIntegrations.length * INTEGRATION_PRICE)}
           </span>
@@ -70,7 +70,7 @@ export function StepIntegrationsPage({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search integrations (e.g. Payment, WhatsApp, CRM, Analytics)..."
             aria-label="Search integrations"
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500/20"
           />
         </div>
 
@@ -84,10 +84,10 @@ export function StepIntegrationsPage({
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onToggleIntegration(item.id)}
                 aria-pressed={checked}
-                className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                className={`flex items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                   checked
-                    ? 'border-teal-600 bg-teal-50/80 text-slate-900 ring-1 ring-teal-600'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:bg-slate-50'
+                    ? 'border-amber-600 bg-amber-50/80 text-slate-900 ring-1 ring-amber-600'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-slate-50'
                 }`}
               >
                 <div className="min-w-0">
@@ -101,7 +101,7 @@ export function StepIntegrationsPage({
                   <div
                     className={`flex h-5 w-5 items-center justify-center rounded-md border transition ${
                       checked
-                        ? 'border-teal-600 bg-teal-600 text-white'
+                        ? 'border-amber-600 bg-amber-600 text-white'
                         : 'border-slate-300 bg-white'
                     }`}
                   >
@@ -133,7 +133,7 @@ export function StepIntegrationsPage({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-teal-700 sm:w-auto"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-amber-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-amber-700 sm:w-auto"
         >
           {selectedIntegrations.length === 0 ? 'Skip & Continue' : 'Continue to Products & Revisions'}
           <ArrowRight className="h-4 w-4" />

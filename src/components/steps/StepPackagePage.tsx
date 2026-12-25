@@ -18,13 +18,13 @@ export function StepPackagePage({
     <section aria-labelledby="step1-heading" className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold tracking-wider text-teal-800 uppercase">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-bold tracking-wider text-amber-900 uppercase">
             Step 1 of 5
           </span>
-          <h1 id="step1-heading" className="font-display mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          <h1 id="step1-heading" className="font-display mt-2 text-2xl font-extrabold text-neutral-900 sm:text-3xl">
             Choose Your Website Package
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-neutral-600">
             Click any package below to select it and move straight to the next step.
           </p>
         </div>
@@ -32,11 +32,11 @@ export function StepPackagePage({
         <button
           type="button"
           onClick={onOpenReference}
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-md shadow-teal-600/20 ring-2 ring-teal-500/20 transition hover:from-teal-700 hover:to-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-gradient-to-r from-neutral-950 via-neutral-900 to-amber-700 px-4 py-2 text-xs font-bold text-white shadow-md shadow-amber-900/15 ring-2 ring-amber-500/25 transition hover:from-neutral-900 hover:to-amber-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
         >
-          <TableProperties className="h-4 w-4 text-teal-200" />
+          <TableProperties className="h-4 w-4 text-amber-400" />
           <span>Compare All 22 Features</span>
-          <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
+          <ArrowDown className="h-3.5 w-3.5 animate-bounce text-amber-300" />
         </button>
       </div>
 
@@ -56,19 +56,19 @@ export function StepPackagePage({
               whileTap={{ scale: 0.985 }}
               onClick={() => onSelectAndNext(pkg.id)}
               aria-pressed={isSelected}
-              className={`group relative flex flex-col justify-between rounded-2xl border p-6 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 ${
+              className={`group relative flex flex-col justify-between rounded-2xl border p-6 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 ${
                 isFeatured
-                  ? 'border-slate-800 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 text-white shadow-xl shadow-slate-900/15'
+                  ? 'border-neutral-800 bg-gradient-to-b from-neutral-900 via-neutral-950 to-black text-white shadow-xl shadow-neutral-900/20'
                   : isSelected
-                    ? 'border-teal-500 bg-white text-slate-900 shadow-lg ring-2 ring-teal-500/30'
-                    : 'border-slate-200/90 bg-white text-slate-900 shadow-sm hover:border-teal-400 hover:shadow-md'
+                    ? 'border-amber-500 bg-white text-neutral-900 shadow-lg ring-2 ring-amber-500/30'
+                    : 'border-stone-200 bg-white text-neutral-900 shadow-sm hover:border-amber-400 hover:shadow-md'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`text-xs font-bold tracking-wider uppercase ${
-                      isFeatured ? 'text-teal-400' : 'text-teal-700'
+                      isFeatured ? 'text-amber-400' : 'text-amber-700'
                     }`}
                   >
                     {pkg.name}
@@ -76,13 +76,13 @@ export function StepPackagePage({
 
                   <div className="flex items-center gap-1.5">
                     {isFeatured && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-teal-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">
                         <Sparkles className="h-3 w-3" />
                         Recommended
                       </span>
                     )}
                     {isSelected && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 px-2 py-0.5 text-[10px] font-bold text-white">
                         <Check className="h-3 w-3" />
                         Selected
                       </span>
@@ -95,7 +95,7 @@ export function StepPackagePage({
                 </div>
                 <p
                   className={`mt-1 text-sm font-medium ${
-                    isFeatured ? 'text-slate-300' : 'text-slate-500'
+                    isFeatured ? 'text-neutral-300' : 'text-neutral-500'
                   }`}
                 >
                   {pkg.subtitle}
@@ -103,15 +103,15 @@ export function StepPackagePage({
 
                 <div
                   className={`mt-4 flex flex-wrap gap-3 border-t pt-3.5 text-xs ${
-                    isFeatured ? 'border-slate-800 text-slate-300' : 'border-slate-100 text-slate-600'
+                    isFeatured ? 'border-neutral-800 text-neutral-300' : 'border-stone-100 text-neutral-600'
                   }`}
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <Layers className="h-3.5 w-3.5 text-teal-500" />
+                    <Layers className="h-3.5 w-3.5 text-amber-500" />
                     {pkg.pagesLabel}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-teal-500" />
+                    <Clock className="h-3.5 w-3.5 text-amber-500" />
                     {pkg.deliveryDays}
                   </span>
                 </div>
@@ -121,10 +121,10 @@ export function StepPackagePage({
                     <li key={item} className="flex items-start gap-2 text-xs leading-relaxed">
                       <Check
                         className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                          isFeatured ? 'text-teal-400' : 'text-teal-600'
+                          isFeatured ? 'text-amber-400' : 'text-amber-600'
                         }`}
                       />
-                      <span className={isFeatured ? 'text-slate-200' : 'text-slate-600'}>
+                      <span className={isFeatured ? 'text-neutral-200' : 'text-neutral-600'}>
                         {item}
                       </span>
                     </li>
@@ -135,8 +135,8 @@ export function StepPackagePage({
               <div
                 className={`mt-6 flex items-center justify-between rounded-xl px-4 py-2.5 text-xs font-bold transition ${
                   isFeatured
-                    ? 'bg-teal-500 text-slate-950 group-hover:bg-teal-400'
-                    : 'bg-slate-100 text-slate-800 group-hover:bg-teal-600 group-hover:text-white'
+                    ? 'bg-gradient-to-r from-amber-500 to-amber-400 text-neutral-950 group-hover:from-amber-400 group-hover:to-amber-300'
+                    : 'bg-stone-100 text-neutral-800 group-hover:bg-neutral-950 group-hover:text-amber-400'
                 }`}
               >
                 <span>Select {pkg.name} &amp; Continue</span>

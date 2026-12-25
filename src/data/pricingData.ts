@@ -1,6 +1,15 @@
 export type PackageId = 'basic' | 'medium' | 'advanced';
 export type AdminPanelId = 'none' | 'lite' | 'advanced';
 
+export interface TimelineStage {
+  id: string;
+  phase: string;
+  title: string;
+  description: string;
+  daysLabel: string;
+  colorClass: string;
+}
+
 export interface WebsitePackage {
   id: PackageId;
   name: string;
@@ -11,6 +20,7 @@ export interface WebsitePackage {
   revisionsIncluded: number;
   extraRevisionCost: number;
   deliveryDays: string;
+  timelineBreakdown: TimelineStage[];
   seoLevel: string;
   designSummary: string;
   highlights: string[];
@@ -55,6 +65,40 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     revisionsIncluded: 1,
     extraRevisionCost: 2400, // 20% of 12,000
     deliveryDays: '5 days',
+    timelineBreakdown: [
+      {
+        id: 't1',
+        phase: 'Day 1',
+        title: 'Kickoff & Structure',
+        description: 'Requirements, content collection & layout',
+        daysLabel: '1 day',
+        colorClass: 'bg-teal-700',
+      },
+      {
+        id: 't2',
+        phase: 'Day 2',
+        title: 'UI Design & Approval',
+        description: 'Homepage & inner pages design review',
+        daysLabel: '1 day',
+        colorClass: 'bg-blue-700',
+      },
+      {
+        id: 't3',
+        phase: 'Days 3–4',
+        title: 'Build & Add-ons',
+        description: 'Pages, products, forms & integrations',
+        daysLabel: '2 days',
+        colorClass: 'bg-violet-700',
+      },
+      {
+        id: 't4',
+        phase: 'Day 5',
+        title: 'QA & Go Live',
+        description: 'Mobile check, speed optimization & launch',
+        daysLabel: '1 day',
+        colorClass: 'bg-indigo-700',
+      },
+    ],
     seoLevel: 'Basic SEO',
     designSummary: 'Clean layout, standard sections and basic animations.',
     highlights: [
@@ -74,6 +118,40 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     revisionsIncluded: 2,
     extraRevisionCost: 4400, // 20% of 22,000
     deliveryDays: '10 days',
+    timelineBreakdown: [
+      {
+        id: 't1',
+        phase: 'Days 1–2',
+        title: 'Kickoff & Wireframe',
+        description: 'Requirements, sitemap & page structure',
+        daysLabel: '2 days',
+        colorClass: 'bg-teal-700',
+      },
+      {
+        id: 't2',
+        phase: 'Days 3–4',
+        title: 'Custom UI Design',
+        description: 'Design, light 3D/scroll & client approval',
+        daysLabel: '2 days',
+        colorClass: 'bg-blue-700',
+      },
+      {
+        id: 't3',
+        phase: 'Days 5–8',
+        title: 'Development & SEO',
+        description: 'Pages, product pages, admin & integrations',
+        daysLabel: '4 days',
+        colorClass: 'bg-violet-700',
+      },
+      {
+        id: 't4',
+        phase: 'Days 9–10',
+        title: 'QA, Speed & Launch',
+        description: 'Technical SEO, PageSpeed check & deploy',
+        daysLabel: '2 days',
+        colorClass: 'bg-indigo-700',
+      },
+    ],
     seoLevel: 'Full technical SEO',
     designSummary: 'Custom professional design, limited homepage scroll effects and light 3D elements.',
     highlights: [
@@ -94,6 +172,40 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     revisionsIncluded: 3,
     extraRevisionCost: 6000, // 20% of 30,000
     deliveryDays: '14 days',
+    timelineBreakdown: [
+      {
+        id: 't1',
+        phase: 'Days 1–2',
+        title: 'Discovery & Architecture',
+        description: 'Requirements, UX flow & 20-page structure',
+        daysLabel: '2 days',
+        colorClass: 'bg-teal-700',
+      },
+      {
+        id: 't2',
+        phase: 'Days 3–5',
+        title: 'Premium UI & 3D Hero',
+        description: 'Bespoke design, scroll effects & approval',
+        daysLabel: '3 days',
+        colorClass: 'bg-blue-700',
+      },
+      {
+        id: 't3',
+        phase: 'Days 6–11',
+        title: 'Full Build & Integrations',
+        description: 'Search/filters, RFQ, admin & integrations',
+        daysLabel: '6 days',
+        colorClass: 'bg-violet-700',
+      },
+      {
+        id: 't4',
+        phase: 'Days 12–14',
+        title: 'Audit, PageSpeed & Launch',
+        description: 'Full SEO audit, 90+/80+ speed & deploy',
+        daysLabel: '3 days',
+        colorClass: 'bg-indigo-700',
+      },
+    ],
     seoLevel: 'Full technical SEO',
     designSummary: 'Premium design with advanced homepage scroll effects and 3D elements, primarily in the hero section.',
     highlights: [

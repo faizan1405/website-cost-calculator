@@ -83,17 +83,17 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-br from-slate-50 via-teal-50/35 to-indigo-50/45 text-slate-900">
+      <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-br from-[#FAF8F5] via-amber-50/30 to-stone-100 text-neutral-900">
         {/* Top Gradient Bar */}
-        <div className="no-print h-1.5 w-full bg-gradient-to-r from-teal-500 via-cyan-500 to-indigo-600" />
+        <div className="no-print h-1.5 w-full bg-gradient-to-r from-neutral-950 via-amber-600 to-amber-400" />
 
         {/* Header */}
-        <header className="no-print sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+        <header className="no-print sticky top-0 z-30 border-b border-amber-200/70 bg-[#FAF8F5]/90 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
             <button
               type="button"
               onClick={() => goToStep(1)}
-              className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 rounded-xl"
+              className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-xl"
             >
               <ScaleFlowLogo />
             </button>
@@ -101,22 +101,22 @@ export function App() {
             <div className="flex items-center gap-2.5">
               <a
                 href="#scope-reference"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-teal-400 hover:text-teal-700"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs font-semibold text-neutral-800 shadow-xs transition hover:border-amber-500 hover:text-amber-700"
               >
-                <BookOpen className="h-3.5 w-3.5 text-teal-600" />
+                <BookOpen className="h-3.5 w-3.5 text-amber-600" />
                 <span className="hidden sm:inline">Package Matrix &amp; Terms</span>
               </a>
 
               <button
                 type="button"
                 onClick={() => goToStep(5)}
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-neutral-950 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-neutral-800"
               >
-                <Sparkles className="h-3.5 w-3.5 text-teal-400" />
-                <span className="text-slate-300 font-medium hidden sm:inline">
+                <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                <span className="text-neutral-300 font-medium hidden sm:inline">
                   {quote.selectedPackage.name}:
                 </span>
-                <span className="font-mono text-teal-300 tabular-nums">
+                <span className="font-mono text-amber-400 tabular-nums">
                   {formatINR(quote.grandTotal)}
                 </span>
               </button>

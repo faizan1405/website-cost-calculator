@@ -235,6 +235,11 @@ export function buildWhatsAppQuoteUrl(state: CalculatorState, quote: QuoteBreakd
     lines.push(`• *${m.percent}% ${m.title}* (${m.timing}): *${formatINR(m.amount)}*`);
   });
   lines.push('');
+  lines.push(`*5. DELIVERY TIMELINE (${quote.selectedPackage.deliveryDays.toUpperCase()})*`);
+  quote.selectedPackage.timelineBreakdown.forEach((stage) => {
+    lines.push(`• *${stage.phase} — ${stage.title}* (${stage.daysLabel}): ${stage.description}`);
+  });
+  lines.push('');
   lines.push('_Note: Domain, hosting, product data, descriptions, and third-party licences/API fees are provided by the client._');
 
   const text = encodeURIComponent(lines.join('\n'));

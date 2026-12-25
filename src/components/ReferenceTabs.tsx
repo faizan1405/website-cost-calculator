@@ -35,7 +35,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
     >
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <span className="text-xs font-semibold tracking-wider text-teal-700 uppercase">
+          <span className="text-xs font-semibold tracking-wider text-amber-700 uppercase">
             Complete Scope &amp; Policy Reference
           </span>
           <h2 id="reference-heading" className="font-display text-xl font-bold text-slate-900">
@@ -54,9 +54,9 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.key)}
-                className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 sm:justify-start ${
+                className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 sm:justify-start ${
                   active
-                    ? 'bg-slate-900 text-white'
+                    ? 'bg-neutral-950 text-white'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -83,7 +83,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                   <div
                     className={`rounded-lg p-2 ${
                       selectedPackageId === 'basic'
-                        ? 'border border-teal-300 bg-teal-50 text-teal-950'
+                        ? 'border border-amber-300 bg-amber-50 text-amber-950'
                         : 'bg-white text-slate-700'
                     }`}
                   >
@@ -93,7 +93,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                   <div
                     className={`rounded-lg p-2 ${
                       selectedPackageId === 'medium'
-                        ? 'border border-teal-300 bg-teal-50 text-teal-950'
+                        ? 'border border-amber-300 bg-amber-50 text-amber-950'
                         : 'bg-white text-slate-700'
                     }`}
                   >
@@ -103,7 +103,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                   <div
                     className={`rounded-lg p-2 ${
                       selectedPackageId === 'advanced'
-                        ? 'border border-teal-300 bg-teal-50 text-teal-950'
+                        ? 'border border-amber-300 bg-amber-50 text-amber-950'
                         : 'bg-white text-slate-700'
                     }`}
                   >
@@ -119,25 +119,25 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
           <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
               <thead>
-                <tr className="bg-slate-900 text-white">
+                <tr className="bg-neutral-950 text-white">
                   <th className="px-4 py-3 font-semibold">Feature</th>
                   <th
                     className={`px-4 py-3 font-semibold ${
-                      selectedPackageId === 'basic' ? 'bg-teal-700' : ''
+                      selectedPackageId === 'basic' ? 'bg-amber-700' : ''
                     }`}
                   >
                     Basic (₹12,000)
                   </th>
                   <th
                     className={`px-4 py-3 font-semibold ${
-                      selectedPackageId === 'medium' ? 'bg-teal-700' : ''
+                      selectedPackageId === 'medium' ? 'bg-amber-700' : ''
                     }`}
                   >
                     Medium (₹22,000)
                   </th>
                   <th
                     className={`px-4 py-3 font-semibold ${
-                      selectedPackageId === 'advanced' ? 'bg-teal-700' : ''
+                      selectedPackageId === 'advanced' ? 'bg-amber-700' : ''
                     }`}
                   >
                     Advanced (₹30,000)
@@ -151,7 +151,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                     <td
                       className={`px-4 py-2.5 ${
                         selectedPackageId === 'basic'
-                          ? 'bg-teal-50/50 font-semibold text-slate-900'
+                          ? 'bg-amber-50/50 font-semibold text-slate-900'
                           : 'text-slate-600'
                       }`}
                     >
@@ -160,7 +160,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                     <td
                       className={`px-4 py-2.5 ${
                         selectedPackageId === 'medium'
-                          ? 'bg-teal-50/50 font-semibold text-slate-900'
+                          ? 'bg-amber-50/50 font-semibold text-slate-900'
                           : 'text-slate-600'
                       }`}
                     >
@@ -169,7 +169,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                     <td
                       className={`px-4 py-2.5 ${
                         selectedPackageId === 'advanced'
-                          ? 'bg-teal-50/50 font-semibold text-slate-900'
+                          ? 'bg-amber-50/50 font-semibold text-slate-900'
                           : 'text-slate-600'
                       }`}
                     >
@@ -181,7 +181,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
             </table>
           </div>
 
-          <div className="rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-xs text-teal-900">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-amber-950">
             Page limits apply to main website pages. Product listing is separately defined; page
             limits do not include each generated product detail page.
           </div>
@@ -229,7 +229,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                       <div className="text-[10px] font-bold uppercase text-slate-500">Basic</div>
                       <div
                         className={`mt-0.5 font-semibold ${
-                          row.basic === 'Included' ? 'text-teal-700' : 'text-slate-400'
+                          row.basic === 'Included' ? 'text-amber-700' : 'text-slate-400'
                         }`}
                       >
                         {row.basic}
@@ -239,7 +239,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                       <div className="text-[10px] font-bold uppercase text-slate-500">
                         Medium / Advanced
                       </div>
-                      <div className="mt-0.5 font-semibold text-teal-700">{row.mediumAdvanced}</div>
+                      <div className="mt-0.5 font-semibold text-amber-700">{row.mediumAdvanced}</div>
                     </div>
                   </div>
                 </div>
@@ -250,7 +250,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
             <div className="mt-3 hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
               <table className="w-full min-w-[480px] border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-slate-900 text-white">
+                  <tr className="bg-neutral-950 text-white">
                     <th className="px-4 py-3 font-semibold">Feature</th>
                     <th className="px-4 py-3 font-semibold">Basic</th>
                     <th className="px-4 py-3 font-semibold">Medium / Advanced</th>
@@ -263,13 +263,13 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                       <td
                         className={`px-4 py-2.5 ${
                           row.basic === 'Included'
-                            ? 'font-medium text-teal-700'
+                            ? 'font-medium text-amber-700'
                             : 'text-slate-400'
                         }`}
                       >
                         {row.basic}
                       </td>
-                      <td className="px-4 py-2.5 font-medium text-teal-700">
+                      <td className="px-4 py-2.5 font-medium text-amber-700">
                         {row.mediumAdvanced}
                       </td>
                     </tr>
@@ -290,16 +290,16 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
               Google PageSpeed Insights Targets
             </h3>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex items-center justify-between rounded-xl border border-teal-200 bg-teal-50/70 p-4">
+              <div className="flex items-center justify-between rounded-xl border border-amber-200 bg-amber-50/70 p-4">
                 <div>
-                  <div className="text-xs font-bold tracking-wider text-teal-800 uppercase">
+                  <div className="text-xs font-bold tracking-wider text-amber-900 uppercase">
                     Desktop
                   </div>
-                  <div className="mt-1 font-display text-3xl font-extrabold text-teal-700 tabular-nums">
+                  <div className="mt-1 font-display text-3xl font-extrabold text-amber-700 tabular-nums">
                     90+
                   </div>
                 </div>
-                <span className="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-teal-800 shadow-xs">
+                <span className="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-amber-900 shadow-xs">
                   Target score
                 </span>
               </div>
@@ -335,14 +335,14 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
               6 Months of Technical Support
             </h3>
             <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-teal-200 bg-teal-50/50 p-4">
-                <div className="text-xs font-bold tracking-wider text-teal-800 uppercase">
+              <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
+                <div className="text-xs font-bold tracking-wider text-amber-900 uppercase">
                   Included
                 </div>
                 <ul className="mt-2.5 space-y-1.5 text-xs text-slate-700">
                   {SUPPORT_INCLUDED.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -373,7 +373,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
             <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="bg-slate-900 text-white">
+                  <tr className="bg-neutral-950 text-white">
                     <th className="px-4 py-2.5 font-semibold">When cancelled</th>
                     <th className="px-4 py-2.5 font-semibold">Payment policy</th>
                   </tr>
@@ -399,7 +399,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
               <ul className="mt-3 space-y-2 text-xs leading-relaxed text-slate-600">
                 {OWNERSHIP_HANDOVER_POINTS.map((point) => (
                   <li key={point} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-600" />
                     <span>{point}</span>
                   </li>
                 ))}

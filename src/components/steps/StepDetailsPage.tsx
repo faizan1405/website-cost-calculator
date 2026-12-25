@@ -55,7 +55,7 @@ export function StepDetailsPage({
   return (
     <section aria-labelledby="step4-heading" className="space-y-6">
       <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold tracking-wider text-teal-800 uppercase">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold tracking-wider text-amber-900 uppercase">
           Step 4 of 5
         </span>
         <h1 id="step4-heading" className="font-display mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
@@ -75,11 +75,11 @@ export function StepDetailsPage({
                 Initial Product Listing
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                0–50 products are <strong className="text-teal-700">Included</strong> in all packages. Extra batches of 50 above 50 products cost{' '}
+                0–50 products are <strong className="text-amber-700">Included</strong> in all packages. Extra batches of 50 above 50 products cost{' '}
                 <strong className="text-slate-800">{formatINR(PRODUCT_BATCH_PRICE)}</strong> each.
               </p>
             </div>
-            <PackagePlus className="h-5 w-5 shrink-0 text-teal-600" />
+            <PackagePlus className="h-5 w-5 shrink-0 text-amber-600" />
           </div>
 
           {/* Zero Products Option */}
@@ -87,10 +87,10 @@ export function StepDetailsPage({
             type="button"
             onClick={() => onZeroProductsChange(true)}
             aria-pressed={zeroProducts}
-            className={`mt-4 flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+            className={`mt-4 flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
               zeroProducts
-                ? 'border-teal-600 bg-teal-50/80 ring-1 ring-teal-600'
-                : 'border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50'
+                ? 'border-amber-600 bg-amber-50/80 ring-1 ring-amber-600'
+                : 'border-slate-200 bg-white hover:border-amber-300 hover:bg-slate-50'
             }`}
           >
             <div>
@@ -114,16 +114,16 @@ export function StepDetailsPage({
                   key={tier.id}
                   type="button"
                   onClick={() => onExtraProductBatchesChange(tier.extraBatches)}
-                  className={`rounded-xl border px-3.5 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                  className={`rounded-xl border px-3.5 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
                     active
-                      ? 'border-teal-600 bg-teal-50/80 ring-1 ring-teal-600'
-                      : 'border-slate-200 hover:border-teal-300 hover:bg-slate-50'
+                      ? 'border-amber-600 bg-amber-50/80 ring-1 ring-amber-600'
+                      : 'border-slate-200 hover:border-amber-300 hover:bg-slate-50'
                   }`}
                 >
                   <div className="text-xs font-semibold text-slate-900">{tier.label}</div>
-                  <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-teal-700 tabular-nums">
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-amber-700 tabular-nums">
                     {tier.charge === 0 ? (
-                      <span className="rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-bold text-teal-800 uppercase">
+                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900 uppercase">
                         Included
                       </span>
                     ) : (
@@ -196,7 +196,7 @@ export function StepDetailsPage({
                   </strong>.
                 </p>
               </div>
-              <SlidersHorizontal className="h-5 w-5 shrink-0 text-teal-600" />
+              <SlidersHorizontal className="h-5 w-5 shrink-0 text-amber-600" />
             </div>
 
             <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
@@ -236,7 +236,7 @@ export function StepDetailsPage({
             {/* GST Toggle */}
             <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-teal-600" />
+                <ShieldCheck className="h-4 w-4 text-amber-600" />
                 <div>
                   <div className="text-xs font-semibold text-slate-800">Include 18% GST</div>
                   <div className="text-[11px] text-slate-500">
@@ -249,8 +249,8 @@ export function StepDetailsPage({
                 role="switch"
                 aria-checked={includeGst}
                 onClick={() => onToggleGst(!includeGst)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
-                  includeGst ? 'bg-teal-600' : 'bg-slate-300'
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                  includeGst ? 'bg-amber-600' : 'bg-slate-300'
                 }`}
               >
                 <span
@@ -274,7 +274,7 @@ export function StepDetailsPage({
                 value={clientName}
                 onChange={(e) => onClientNameChange(e.target.value)}
                 placeholder="e.g. Acme Industrial Ltd."
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -287,7 +287,7 @@ export function StepDetailsPage({
                 value={projectName}
                 onChange={(e) => onProjectNameChange(e.target.value)}
                 placeholder="e.g. B2B Product Catalogue"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -307,7 +307,7 @@ export function StepDetailsPage({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-teal-600/20 hover:from-teal-700 hover:to-cyan-700 sm:w-auto"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-neutral-950 via-neutral-900 to-amber-700 px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-amber-900/15 hover:from-neutral-900 hover:to-amber-600 sm:w-auto"
         >
           View Final Quotation
           <ArrowRight className="h-4 w-4" />
