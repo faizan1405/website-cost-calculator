@@ -26,8 +26,17 @@ export function WizardStepper({ currentStep, onStepClick }: WizardStepperProps) 
   return (
     <nav aria-label="Calculator Steps" className="w-full">
       <div className="relative rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-xs backdrop-blur-sm sm:px-5 sm:py-3.5">
-        {/* Progress Track (desktop) */}
-        <div className="mb-2 hidden h-1.5 w-full overflow-hidden rounded-full bg-slate-100 sm:block">
+        <div className="mb-2 flex items-center justify-between text-xs font-semibold text-slate-600 sm:hidden">
+          <span>
+            Step {currentStep} of {WIZARD_STEPS.length}
+          </span>
+          <span className="font-bold text-teal-700">
+            {WIZARD_STEPS[currentStep - 1]?.title}
+          </span>
+        </div>
+
+        {/* Progress Track */}
+        <div className="mb-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
           <motion.div
             className="h-full rounded-full bg-gradient-to-r from-teal-500 via-cyan-500 to-indigo-600"
             initial={false}

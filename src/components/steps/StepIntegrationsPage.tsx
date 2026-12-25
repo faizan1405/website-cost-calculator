@@ -121,11 +121,11 @@ export function StepIntegrationsPage({
       </div>
 
       {/* Navigation Footer */}
-      <div className="flex items-center justify-between border-t border-slate-200 pt-4">
+      <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Admin Panel
@@ -133,7 +133,7 @@ export function StepIntegrationsPage({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-teal-700"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-teal-700 sm:w-auto"
         >
           {selectedIntegrations.length === 0 ? 'Skip & Continue' : 'Continue to Products & Revisions'}
           <ArrowRight className="h-4 w-4" />

@@ -43,7 +43,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
           </h2>
         </div>
 
-        <div role="tablist" aria-label="Scope reference sections" className="flex flex-wrap gap-2">
+        <div role="tablist" aria-label="Scope reference sections" className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.key;
@@ -54,7 +54,7 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.key)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 ${
+                className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 sm:justify-start ${
                   active
                     ? 'bg-slate-900 text-white'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -71,7 +71,52 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
       {/* Tab 1: Package Comparison */}
       {activeTab === 'comparison' && (
         <div className="mt-5 space-y-4">
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          {/* Mobile Card View (< md) — Zero horizontal scroll */}
+          <div className="space-y-2.5 md:hidden">
+            {PACKAGE_COMPARISON_ROWS.map((row) => (
+              <div
+                key={row.feature}
+                className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 text-xs"
+              >
+                <div className="font-bold text-slate-900">{row.feature}</div>
+                <div className="mt-2 grid grid-cols-3 gap-2">
+                  <div
+                    className={`rounded-lg p-2 ${
+                      selectedPackageId === 'basic'
+                        ? 'border border-teal-300 bg-teal-50 text-teal-950'
+                        : 'bg-white text-slate-700'
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold uppercase text-slate-500">Basic</div>
+                    <div className="mt-0.5 font-semibold">{row.basic}</div>
+                  </div>
+                  <div
+                    className={`rounded-lg p-2 ${
+                      selectedPackageId === 'medium'
+                        ? 'border border-teal-300 bg-teal-50 text-teal-950'
+                        : 'bg-white text-slate-700'
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold uppercase text-slate-500">Medium</div>
+                    <div className="mt-0.5 font-semibold">{row.medium}</div>
+                  </div>
+                  <div
+                    className={`rounded-lg p-2 ${
+                      selectedPackageId === 'advanced'
+                        ? 'border border-teal-300 bg-teal-50 text-teal-950'
+                        : 'bg-white text-slate-700'
+                    }`}
+                  >
+                    <div className="text-[10px] font-bold uppercase text-slate-500">Advanced</div>
+                    <div className="mt-0.5 font-semibold">{row.advanced}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet & Desktop Table View (md+) */}
+          <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="bg-slate-900 text-white">
@@ -171,7 +216,38 @@ export function ReferenceTabs({ selectedPackageId }: ReferenceTabsProps) {
             <h3 className="font-display text-base font-bold text-slate-900">
               Technical SEO Comparison
             </h3>
-            <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+            {/* Mobile Card View (< md) */}
+            <div className="mt-3 space-y-2 md:hidden">
+              {TECHNICAL_SEO_ROWS.map((row) => (
+                <div
+                  key={row.feature}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-xs"
+                >
+                  <div className="font-bold text-slate-900">{row.feature}</div>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <div className="rounded-lg bg-white p-2">
+                      <div className="text-[10px] font-bold uppercase text-slate-500">Basic</div>
+                      <div
+                        className={`mt-0.5 font-semibold ${
+                          row.basic === 'Included' ? 'text-teal-700' : 'text-slate-400'
+                        }`}
+                      >
+                        {row.basic}
+                      </div>
+                    </div>
+                    <div className="rounded-lg bg-white p-2">
+                      <div className="text-[10px] font-bold uppercase text-slate-500">
+                        Medium / Advanced
+                      </div>
+                      <div className="mt-0.5 font-semibold text-teal-700">{row.mediumAdvanced}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Tablet & Desktop Table (md+) */}
+            <div className="mt-3 hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
               <table className="w-full min-w-[480px] border-collapse text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="bg-slate-900 text-white">

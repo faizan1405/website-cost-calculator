@@ -30,7 +30,7 @@ export function StepAdminPage({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {ADMIN_PANELS.map((panel, idx) => {
           const isSelected = panel.id === selectedAdminId;
           return (
@@ -97,11 +97,11 @@ export function StepAdminPage({
       </div>
 
       {/* Navigation Footer */}
-      <div className="flex items-center justify-between border-t border-slate-200 pt-4">
+      <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Packages
@@ -109,7 +109,7 @@ export function StepAdminPage({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 sm:w-auto"
         >
           Continue to Integrations
           <ArrowRight className="h-4 w-4" />

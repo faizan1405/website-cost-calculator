@@ -67,11 +67,11 @@ export function StepFinalQuotePage({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50"
           >
             {copied ? (
               <>
@@ -90,7 +90,7 @@ export function StepFinalQuotePage({
             href={buildWhatsAppQuoteUrl(state, quote)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-emerald-600/20 transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
           >
             <MessageCircle className="h-4 w-4" />
             Send to WhatsApp
@@ -99,7 +99,7 @@ export function StepFinalQuotePage({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-teal-600/20 hover:from-teal-700 hover:to-cyan-700"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-teal-600/20 hover:from-teal-700 hover:to-cyan-700"
           >
             <Printer className="h-4 w-4" />
             Print / Save PDF
@@ -272,8 +272,8 @@ export function StepFinalQuotePage({
                       {m.percent}%
                     </span>
                     <div className="min-w-0">
-                      <div className="truncate text-xs font-bold text-slate-900">{m.title}</div>
-                      <div className="truncate text-[11px] text-slate-500">{m.timing}</div>
+                      <div className="text-xs font-bold text-slate-900">{m.title}</div>
+                      <div className="text-[11px] leading-snug text-slate-500">{m.timing}</div>
                     </div>
                   </div>
                   <span className="font-mono text-sm font-extrabold text-slate-900 tabular-nums">
