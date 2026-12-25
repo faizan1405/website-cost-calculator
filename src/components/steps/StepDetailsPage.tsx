@@ -75,7 +75,7 @@ export function StepDetailsPage({
                 Initial Product Listing
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                0–50 products are <strong className="text-emerald-700">FREE (Included)</strong> in all packages. Extra batches of 50 above 50 products cost{' '}
+                0–50 products are <strong className="text-teal-700">Included</strong> in all packages. Extra batches of 50 above 50 products cost{' '}
                 <strong className="text-slate-800">{formatINR(PRODUCT_BATCH_PRICE)}</strong> each.
               </p>
             </div>
@@ -101,8 +101,8 @@ export function StepDetailsPage({
                 No product catalogue needed — standard business/agency pages only
               </div>
             </div>
-            <span className="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">
-              ₹0 • FREE
+            <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">
+              ₹0 • Included
             </span>
           </button>
 
@@ -123,8 +123,8 @@ export function StepDetailsPage({
                   <div className="text-xs font-semibold text-slate-900">{tier.label}</div>
                   <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-teal-700 tabular-nums">
                     {tier.charge === 0 ? (
-                      <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-800 uppercase">
-                        FREE (Included)
+                      <span className="rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-bold text-teal-800 uppercase">
+                        Included
                       </span>
                     ) : (
                       `+${formatINR(tier.charge)}`
