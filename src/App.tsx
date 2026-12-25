@@ -83,17 +83,17 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-hidden bg-gradient-to-br from-[#FAF8F5] via-amber-50/30 to-stone-100 text-neutral-900">
-        {/* Top Gradient Bar */}
-        <div className="no-print h-1.5 w-full bg-gradient-to-r from-neutral-950 via-amber-600 to-amber-400" />
+      <div className="relative min-h-screen overflow-x-hidden bg-[#FAF8F4] text-[#121316]">
+        {/* Top Champagne Gold Accent Line */}
+        <div className="no-print h-1 w-full bg-gradient-to-r from-[#121316] via-[#B8965A] to-[#121316]" />
 
         {/* Header */}
-        <header className="no-print sticky top-0 z-30 border-b border-amber-200/70 bg-[#FAF8F5]/90 backdrop-blur-md">
+        <header className="no-print sticky top-0 z-30 border-b border-[#E5DFD3] bg-[#FFFFFF]/95 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
             <button
               type="button"
               onClick={() => goToStep(1)}
-              className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded-xl"
+              className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8965A] rounded-xl"
             >
               <ScaleFlowLogo />
             </button>
@@ -101,22 +101,22 @@ export function App() {
             <div className="flex items-center gap-2.5">
               <a
                 href="#scope-reference"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs font-semibold text-neutral-800 shadow-xs transition hover:border-amber-500 hover:text-amber-700"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5DFD3] bg-[#F5F2EB] px-3 py-2 text-xs font-semibold text-[#121316] transition hover:border-[#B8965A] hover:text-[#96773F]"
               >
-                <BookOpen className="h-3.5 w-3.5 text-amber-600" />
+                <BookOpen className="h-3.5 w-3.5 text-[#96773F]" />
                 <span className="hidden sm:inline">Package Matrix &amp; Terms</span>
               </a>
 
               <button
                 type="button"
                 onClick={() => goToStep(5)}
-                className="inline-flex items-center gap-2 rounded-xl bg-neutral-950 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-neutral-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#121316] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-neutral-800"
               >
-                <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                <Sparkles className="h-3.5 w-3.5 text-[#B8965A]" />
                 <span className="text-neutral-300 font-medium hidden sm:inline">
                   {quote.selectedPackage.name}:
                 </span>
-                <span className="font-mono text-amber-400 tabular-nums">
+                <span className="font-mono text-[#D4B475] tabular-nums">
                   {formatINR(quote.grandTotal)}
                 </span>
               </button>
@@ -227,6 +227,16 @@ export function App() {
             <ReferenceTabs selectedPackageId={state.packageId} />
           </div>
         </main>
+
+        {/* Official Scale Flow Footer */}
+        <footer className="no-print border-t border-[#E5DFD3] bg-white py-5 text-xs text-neutral-500">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
+            <span className="font-semibold text-[#121316]">
+              Scale Flow · Strategic Growth Partner
+            </span>
+            <span>www.joinscaleflow.in · +91 98737 21207</span>
+          </div>
+        </footer>
 
         {/* Print-Only Formal Quotation */}
         <PrintableQuote state={state} quote={quote} />

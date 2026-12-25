@@ -6,6 +6,15 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+:root {
+  --sf-black: #121316;
+  --sf-gold: #b8965a;
+  --sf-gold-dark: #96773f;
+  --sf-sand: #f5f2eb;
+  --sf-ivory: #faf8f4;
+  --sf-border: #e5dfd3;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -19,7 +28,7 @@
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #121316 !important;
   }
   .no-print {
     display: none !important;

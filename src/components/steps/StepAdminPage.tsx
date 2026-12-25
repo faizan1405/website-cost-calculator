@@ -19,7 +19,7 @@ export function StepAdminPage({
   return (
     <section aria-labelledby="step2-heading" className="space-y-6">
       <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold tracking-wider text-amber-900 uppercase">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-bold tracking-wider text-[#5C4520] uppercase">
           Step 2 of 5
         </span>
         <h1 id="step2-heading" className="font-display mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
@@ -44,10 +44,10 @@ export function StepAdminPage({
               whileTap={{ scale: 0.985 }}
               onClick={() => onSelectAndNext(panel.id)}
               aria-pressed={isSelected}
-              className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+              className={`group flex flex-col justify-between rounded-2xl border p-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8965A] ${
                 isSelected
-                  ? 'border-amber-600 bg-gradient-to-b from-teal-50/90 to-white shadow-md ring-2 ring-amber-500/30'
-                  : 'border-slate-200 bg-white shadow-xs hover:border-amber-400 hover:shadow-md'
+                  ? 'border-[#B8965A] bg-gradient-to-b from-teal-50/90 to-white shadow-md ring-2 ring-[#B8965A]/30'
+                  : 'border-[#E5DFD3] bg-white shadow-xs hover:border-[#B8965A] hover:shadow-md'
               }`}
             >
               <div>
@@ -56,7 +56,7 @@ export function StepAdminPage({
                   <div
                     className={`flex h-6 w-6 items-center justify-center rounded-full border transition ${
                       isSelected
-                        ? 'border-amber-600 bg-amber-600 text-white'
+                        ? 'border-[#B8965A] bg-[#B8965A] text-white'
                         : 'border-slate-300 bg-white'
                     }`}
                   >
@@ -64,7 +64,7 @@ export function StepAdminPage({
                   </div>
                 </div>
 
-                <div className="mt-2 font-display text-3xl font-extrabold text-amber-700 tabular-nums">
+                <div className="mt-2 font-display text-3xl font-extrabold text-[#96773F] tabular-nums">
                   {panel.price === 0 ? '₹0' : formatINR(panel.price)}
                 </div>
                 <div className="text-xs font-medium text-slate-500">
@@ -74,7 +74,7 @@ export function StepAdminPage({
                 <ul className="mt-4 space-y-2 border-t border-slate-100 pt-4">
                   {panel.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2 text-xs text-slate-600">
-                      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+                      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#96773F]" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -84,8 +84,8 @@ export function StepAdminPage({
               <div
                 className={`mt-5 flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                   isSelected
-                    ? 'bg-amber-600 text-white'
-                    : 'bg-slate-100 text-slate-700 group-hover:bg-amber-600 group-hover:text-white'
+                    ? 'bg-[#B8965A] text-white'
+                    : 'bg-slate-100 text-slate-700 group-hover:bg-[#B8965A] group-hover:text-white'
                 }`}
               >
                 <span>Select &amp; Continue</span>
@@ -97,11 +97,11 @@ export function StepAdminPage({
       </div>
 
       {/* Navigation Footer */}
-      <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#E5DFD3] pt-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#FAF8F4] sm:w-auto"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Packages
@@ -109,7 +109,7 @@ export function StepAdminPage({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-neutral-950 px-5 py-2.5 text-xs font-semibold text-white hover:bg-neutral-800 sm:w-auto"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#121316] px-5 py-2.5 text-xs font-semibold text-white hover:bg-neutral-800 sm:w-auto"
         >
           Continue to Integrations
           <ArrowRight className="h-4 w-4" />

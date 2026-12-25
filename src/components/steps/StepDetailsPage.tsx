@@ -55,7 +55,7 @@ export function StepDetailsPage({
   return (
     <section aria-labelledby="step4-heading" className="space-y-6">
       <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold tracking-wider text-amber-900 uppercase">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F2EB] px-3 py-1 text-xs font-bold tracking-wider text-[#5C4520] uppercase">
           Step 4 of 5
         </span>
         <h1 id="step4-heading" className="font-display mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
@@ -68,18 +68,18 @@ export function StepDetailsPage({
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Product Listing */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+        <div className="rounded-2xl border border-[#E5DFD3] bg-white p-5 shadow-xs sm:p-6">
           <div className="flex items-start justify-between gap-2">
             <div>
               <h2 className="font-display text-lg font-bold text-slate-900">
                 Initial Product Listing
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                0–50 products are <strong className="text-amber-700">Included</strong> in all packages. Extra batches of 50 above 50 products cost{' '}
+                0–50 products are <strong className="text-[#96773F]">Included</strong> in all packages. Extra batches of 50 above 50 products cost{' '}
                 <strong className="text-slate-800">{formatINR(PRODUCT_BATCH_PRICE)}</strong> each.
               </p>
             </div>
-            <PackagePlus className="h-5 w-5 shrink-0 text-amber-600" />
+            <PackagePlus className="h-5 w-5 shrink-0 text-[#96773F]" />
           </div>
 
           {/* Zero Products Option */}
@@ -87,10 +87,10 @@ export function StepDetailsPage({
             type="button"
             onClick={() => onZeroProductsChange(true)}
             aria-pressed={zeroProducts}
-            className={`mt-4 flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+            className={`mt-4 flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8965A] ${
               zeroProducts
-                ? 'border-amber-600 bg-amber-50/80 ring-1 ring-amber-600'
-                : 'border-slate-200 bg-white hover:border-amber-300 hover:bg-slate-50'
+                ? 'border-[#B8965A] bg-[#F5F2EB] ring-1 ring-[#B8965A]'
+                : 'border-[#E5DFD3] bg-white hover:border-[#D4B475] hover:bg-[#FAF8F4]'
             }`}
           >
             <div>
@@ -114,16 +114,16 @@ export function StepDetailsPage({
                   key={tier.id}
                   type="button"
                   onClick={() => onExtraProductBatchesChange(tier.extraBatches)}
-                  className={`rounded-xl border px-3.5 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+                  className={`rounded-xl border px-3.5 py-3 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8965A] ${
                     active
-                      ? 'border-amber-600 bg-amber-50/80 ring-1 ring-amber-600'
-                      : 'border-slate-200 hover:border-amber-300 hover:bg-slate-50'
+                      ? 'border-[#B8965A] bg-[#F5F2EB] ring-1 ring-[#B8965A]'
+                      : 'border-[#E5DFD3] hover:border-[#D4B475] hover:bg-[#FAF8F4]'
                   }`}
                 >
                   <div className="text-xs font-semibold text-slate-900">{tier.label}</div>
-                  <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-amber-700 tabular-nums">
+                  <div className="mt-0.5 flex items-center gap-1.5 text-xs font-bold text-[#96773F] tabular-nums">
                     {tier.charge === 0 ? (
-                      <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900 uppercase">
+                      <span className="rounded bg-[#EDE6D6] px-1.5 py-0.5 text-[10px] font-bold text-[#5C4520] uppercase">
                         Included
                       </span>
                     ) : (
@@ -135,7 +135,7 @@ export function StepDetailsPage({
             })}
           </div>
 
-          <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+          <div className="mt-3 flex items-center justify-between rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] px-4 py-3">
             <div>
               <div className="text-xs font-semibold text-slate-800">
                 {zeroProducts ? '0 products selected' : `Limit: Up to ${maxProducts} products`}
@@ -152,7 +152,7 @@ export function StepDetailsPage({
                 onClick={() => onExtraProductBatchesChange(Math.max(0, extraProductBatches - 1))}
                 disabled={zeroProducts || extraProductBatches === 0}
                 aria-label="Decrease product batches"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -163,15 +163,15 @@ export function StepDetailsPage({
                 type="button"
                 onClick={() => onExtraProductBatchesChange(extraProductBatches + 1)}
                 aria-label="Increase product batches"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-white text-slate-700 hover:bg-slate-100"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
 
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#E5DFD3] bg-[#F5F2EB] p-3 text-xs text-[#5C4520]">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#96773F]" />
             <span>
               <strong>Draft Note:</strong> ₹1,500 is agreed for additional products; charging per
               additional batch of up to 50 is proposed, not yet confirmed.
@@ -180,7 +180,7 @@ export function StepDetailsPage({
         </div>
 
         {/* Extra Revisions + GST + Client Details */}
-        <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+        <div className="flex flex-col justify-between rounded-2xl border border-[#E5DFD3] bg-white p-5 shadow-xs sm:p-6">
           <div>
             <div className="flex items-start justify-between gap-2">
               <div>
@@ -196,10 +196,10 @@ export function StepDetailsPage({
                   </strong>.
                 </p>
               </div>
-              <SlidersHorizontal className="h-5 w-5 shrink-0 text-amber-600" />
+              <SlidersHorizontal className="h-5 w-5 shrink-0 text-[#96773F]" />
             </div>
 
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] px-4 py-3">
               <div>
                 <div className="text-xs font-semibold text-slate-800">
                   Extra revision rounds: {extraRevisionRounds}
@@ -215,7 +215,7 @@ export function StepDetailsPage({
                   onClick={() => onExtraRevisionRoundsChange(Math.max(0, extraRevisionRounds - 1))}
                   disabled={extraRevisionRounds === 0}
                   aria-label="Decrease extra revision rounds"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-white text-slate-700 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -226,7 +226,7 @@ export function StepDetailsPage({
                   type="button"
                   onClick={() => onExtraRevisionRoundsChange(extraRevisionRounds + 1)}
                   aria-label="Increase extra revision rounds"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DFD3] bg-white text-slate-700 hover:bg-slate-100"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -234,9 +234,9 @@ export function StepDetailsPage({
             </div>
 
             {/* GST Toggle */}
-            <div className="mt-3 flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
+            <div className="mt-3 flex items-center justify-between rounded-xl border border-[#E5DFD3] px-4 py-3">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-amber-600" />
+                <ShieldCheck className="h-4 w-4 text-[#96773F]" />
                 <div>
                   <div className="text-xs font-semibold text-slate-800">Include 18% GST</div>
                   <div className="text-[11px] text-slate-500">
@@ -249,8 +249,8 @@ export function StepDetailsPage({
                 role="switch"
                 aria-checked={includeGst}
                 onClick={() => onToggleGst(!includeGst)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
-                  includeGst ? 'bg-amber-600' : 'bg-slate-300'
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8965A] ${
+                  includeGst ? 'bg-[#B8965A]' : 'bg-slate-300'
                 }`}
               >
                 <span
@@ -274,7 +274,7 @@ export function StepDetailsPage({
                 value={clientName}
                 onChange={(e) => onClientNameChange(e.target.value)}
                 placeholder="e.g. Acme Industrial Ltd."
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#B8965A] focus:bg-white focus:outline-none"
               />
             </div>
             <div>
@@ -287,7 +287,7 @@ export function StepDetailsPage({
                 value={projectName}
                 onChange={(e) => onProjectNameChange(e.target.value)}
                 placeholder="e.g. B2B Product Catalogue"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#E5DFD3] bg-[#FAF8F4] px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#B8965A] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -295,11 +295,11 @@ export function StepDetailsPage({
       </div>
 
       {/* Navigation Footer */}
-      <div className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col-reverse gap-3 border-t border-[#E5DFD3] pt-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-[#FAF8F4] sm:w-auto"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Integrations
@@ -307,7 +307,7 @@ export function StepDetailsPage({
         <button
           type="button"
           onClick={onNext}
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-neutral-950 via-neutral-900 to-amber-700 px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-amber-900/15 hover:from-neutral-900 hover:to-amber-600 sm:w-auto"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#121316] via-[#1C1D21] to-[#96773F] px-6 py-2.5 text-xs font-bold text-white shadow-md shadow-amber-900/15 hover:from-[#1C1D21] hover:to-[#B8965A] sm:w-auto"
         >
           View Final Quotation
           <ArrowRight className="h-4 w-4" />
