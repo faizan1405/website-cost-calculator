@@ -54,7 +54,7 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     productsIncluded: 50,
     revisionsIncluded: 1,
     extraRevisionCost: 2400, // 20% of 12,000
-    deliveryDays: '5-7 working days',
+    deliveryDays: '5 days',
     seoLevel: 'Basic SEO',
     designSummary: 'Clean layout, standard sections and basic animations.',
     highlights: [
@@ -73,7 +73,7 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     productsIncluded: 50,
     revisionsIncluded: 2,
     extraRevisionCost: 4400, // 20% of 22,000
-    deliveryDays: '7-10 working days',
+    deliveryDays: '10 days',
     seoLevel: 'Full technical SEO',
     designSummary: 'Custom professional design, limited homepage scroll effects and light 3D elements.',
     highlights: [
@@ -93,7 +93,7 @@ export const WEBSITE_PACKAGES: WebsitePackage[] = [
     productsIncluded: 50,
     revisionsIncluded: 3,
     extraRevisionCost: 6000, // 20% of 30,000
-    deliveryDays: '10-15 working days',
+    deliveryDays: '14 days',
     seoLevel: 'Full technical SEO',
     designSummary: 'Premium design with advanced homepage scroll effects and 3D elements, primarily in the hero section.',
     highlights: [
@@ -216,7 +216,7 @@ export const PACKAGE_COMPARISON_ROWS: ComparisonRow[] = [
   { feature: 'Speed optimization', basic: 'Included', medium: 'Included', advanced: 'Included' },
   { feature: 'Design revision rounds', basic: '1', medium: '2', advanced: '3' },
   { feature: 'Technical support', basic: '6 months', medium: '6 months', advanced: '6 months' },
-  { feature: 'Estimated delivery', basic: '5-7 working days', medium: '7-10 working days', advanced: '10-15 working days' },
+  { feature: 'Estimated delivery', basic: '5 days', medium: '10 days', advanced: '14 days' },
   { feature: 'Admin panel / integrations', basic: 'Paid add-ons', medium: 'Paid add-ons', advanced: 'Paid add-ons' },
   { feature: 'Domain and hosting', basic: 'Client provides', medium: 'Client provides', advanced: 'Client provides' },
 ];

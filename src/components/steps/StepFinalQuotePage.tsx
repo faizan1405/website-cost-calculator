@@ -121,9 +121,9 @@ export function StepFinalQuotePage({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-semibold text-teal-200">
+            <div className="flex items-center gap-2 rounded-xl border border-teal-400/30 bg-teal-500/15 px-4 py-2.5 text-xs font-bold text-teal-200">
               <CalendarClock className="h-4 w-4 text-teal-400" />
-              <span>Delivery: {quote.selectedPackage.deliveryDays}</span>
+              <span>Estimated Timeline: {quote.selectedPackage.deliveryDays}</span>
             </div>
           </div>
 
@@ -334,7 +334,23 @@ export function StepFinalQuotePage({
               ))}
             </div>
 
-            <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 text-xs leading-relaxed text-teal-900">
+            <div className="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3.5 text-xs text-indigo-950">
+              <div className="flex items-center justify-between gap-2 font-bold">
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarClock className="h-4 w-4 text-indigo-600" />
+                  Project Delivery Timeline
+                </span>
+                <span className="rounded-lg bg-indigo-600 px-2.5 py-0.5 font-mono text-xs font-bold text-white">
+                  {quote.selectedPackage.deliveryDays}
+                </span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-indigo-900/80">
+                Timeline starts after advance payment and receipt of complete requirements,
+                content, and assets.
+              </p>
+            </div>
+
+            <div className="mt-3 rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 text-xs leading-relaxed text-teal-900">
               <strong>90%</strong> of the total agreed quotation must be paid before the website goes
               live. The remaining <strong>10%</strong> is due within 3 working days after launch.
             </div>
